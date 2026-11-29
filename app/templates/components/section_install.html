@@ -1,0 +1,159 @@
+<!-- SECTION 4: INSTALL -->
+<section id="sect-install" class="hidden animate-fade-in space-y-6">
+    <div class="page-header">
+        <h2 class="page-title">Save & install</h2>
+        <p class="page-lead">One click saves your settings and gives you a private addon link.</p>
+    </div>
+
+    <div class="card md:p-8">
+        <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <ol class="space-y-4">
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-medium text-accent-soft">1</span>
+                    <div>
+                        <p class="text-sm font-medium text-white">Your settings are saved</p>
+                        <p class="text-sm text-neutral-300">Keys and credentials are encrypted before they're stored.</p>
+                    </div>
+                </li>
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-medium text-accent-soft">2</span>
+                    <div>
+                        <p class="text-sm font-medium text-white">Watchly builds your rows</p>
+                        <p class="text-sm text-neutral-300">It reads your watch history and prepares recommendations.</p>
+                    </div>
+                </li>
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-medium text-accent-soft">3</span>
+                    <div>
+                        <p class="text-sm font-medium text-white">You add it to Stremio or Nuvio</p>
+                        <p class="text-sm text-neutral-300">Install in one tap, or copy the link.</p>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="lg:w-72">
+                <button type="submit" id="submitBtn" class="btn btn-primary btn-lg w-full py-4 text-base">
+                    <span class="btn-text">Save & install</span>
+                    <div class="loader hidden h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white">
+                    </div>
+                </button>
+                <p class="mt-2 text-center text-xs text-neutral-400">You can come back and change these anytime.</p>
+            </div>
+        </div>
+
+        <div id="errorMessage"
+            class="mt-6 hidden flex items-start gap-3 rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-200 animate-shake">
+            <svg class="mt-0.5 h-5 w-5 flex-shrink-0 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span class="message-content">Error message</span>
+        </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-white/[0.07] pt-6">
+        <button type="button" id="installBackBtn" class="btn btn-ghost">&larr; Back</button>
+    </div>
+
+    <div class="!mt-16 rounded-2xl border border-red-500/15 bg-surface p-5 md:p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h3 class="text-sm font-semibold text-red-300">Delete account</h3>
+                <p class="mt-1 text-sm text-neutral-300">Permanently removes your settings and account data. This
+                    can't be undone.</p>
+            </div>
+            <button type="button" id="deleteAccountBtn" class="btn btn-danger flex-shrink-0">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                    </path>
+                </svg>
+                <span>Delete account</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 5: SUCCESS -->
+<section id="sect-success" class="card mx-auto hidden max-w-2xl animate-fade-in text-center md:p-10">
+    <div
+        class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-500/15 text-green-400 ring-8 ring-green-500/[0.06]">
+        <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+        </svg>
+    </div>
+    <h3 id="successHeading" class="page-title">You're all set!</h3>
+    <p id="successSubheading" class="mx-auto mt-2 max-w-md text-[15px] text-neutral-300">Your personalized catalog is ready.</p>
+
+    <!-- Shown while the account warms up; replaced by the URL and install buttons below -->
+    <div id="warmProgress" class="mx-auto mt-8 hidden max-w-md">
+        <div class="flex items-center justify-center gap-3 text-sm text-neutral-200">
+            <svg class="h-5 w-5 animate-spin text-accent-soft" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                </path>
+            </svg>
+            <span id="warmProgressLabel">Setting up your account…</span>
+        </div>
+        <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/5">
+            <div id="warmProgressBar" class="h-full rounded-full bg-accent transition-all duration-500"
+                style="width: 10%"></div>
+        </div>
+        <div class="mt-2 flex items-center justify-between text-xs text-neutral-400">
+            <span id="warmProgressStep"></span>
+            <span id="warmProgressDetail"></span>
+        </div>
+        <ol id="warmProgressSteps" class="mt-5 space-y-2 text-left text-sm"></ol>
+    </div>
+
+    <div id="successPayload" class="mt-8 hidden text-left">
+        <div id="singleAddonInstall" class="space-y-6">
+            <div>
+                <div class="mb-1.5 flex items-center justify-between gap-3">
+                    <span class="text-sm font-medium text-neutral-100">Your addon link</span>
+                    <span class="badge border border-amber-400/25 bg-amber-400/10 text-amber-300">Private, don't share</span>
+                </div>
+                <div id="addonUrl"
+                    class="break-all rounded-xl border border-white/10 bg-surface-sunken px-4 py-3 font-mono text-sm text-neutral-100">https://...</div>
+            </div>
+
+            <div>
+                <h4 class="group-title mb-3">Install in</h4>
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <button type="button" id="installDesktopBtn" class="btn btn-stremio btn-lg sm:col-span-2">Stremio app</button>
+                    <button type="button" id="installWebBtn" class="btn btn-secondary">Stremio Web</button>
+                    <button type="button" id="installNuvioBtn" class="btn btn-nuvio">Nuvio</button>
+                    <button type="button" id="copyBtn" class="btn btn-ghost sm:col-span-2">Copy link</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="profileBatchInstall" class="mb-6 hidden">
+            <button type="button" id="installAllProfilesBtn"
+                class="btn btn-stremio btn-lg w-full disabled:cursor-wait disabled:opacity-60">
+                Install all profiles in Stremio
+            </button>
+            <p class="mt-2 text-center text-xs text-neutral-400">Each private instance will be assigned to its matching profile.</p>
+        </div>
+        <div id="profileAddonInstances" class="hidden divide-y divide-white/10 border-y border-white/10"></div>
+
+        <div class="mt-8 rounded-xl border border-white/[0.07] bg-surface-raised p-4">
+            <h4 class="text-sm font-medium text-white">What's next</h4>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-neutral-300">
+                <li>Your Watchly rows show up on the Stremio home screen and in Discover.</li>
+                <li>They refresh as you watch, so keep watching.</li>
+                <li>Come back here anytime to change settings.</li>
+            </ul>
+        </div>
+
+        <div id="successSupport" class="mt-4 flex flex-col gap-3 rounded-xl border border-pink-400/20 bg-pink-500/[0.06] p-4 sm:flex-row sm:items-center">
+            <p class="flex-1 text-sm text-neutral-200">Enjoying Watchly? It's free. If you'd like to help keep it running, you can chip in.</p>
+            <div class="flex gap-2">
+                <button type="button" data-open-support class="btn btn-secondary">Support</button>
+                <button type="button" id="successSupportDismiss" class="btn btn-ghost text-neutral-400">No thanks</button>
+            </div>
+        </div>
+    </div>
+    <button type="button" id="successResetBtn" class="btn btn-ghost mt-6 text-neutral-400">Start over</button>
+</section>

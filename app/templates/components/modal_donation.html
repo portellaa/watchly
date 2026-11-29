@@ -1,0 +1,88 @@
+<!-- Donation Modal -->
+<div id="donation-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" id="donation-backdrop"></div>
+
+    <!-- Modal Content -->
+    <!-- Clicks outside the dialog fall through to the backdrop, which closes it. -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
+        <div
+            class="pointer-events-auto relative w-full max-w-md animate-fade-in rounded-2xl border border-white/10 bg-surface-raised shadow-2xl shadow-black/50">
+            <button type="button" id="close-donation" class="icon-btn absolute right-3 top-3 z-10" aria-label="Close">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="space-y-5 p-6">
+                <div class="flex items-center gap-3 pr-8">
+                    <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-pink-300">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Watchly is free, and stays free</h3>
+                </div>
+
+                <p class="text-sm leading-relaxed text-neutral-200">
+                    No ads and no paywall. It's built and hosted by one person in their spare time. If Watchly has made
+                    your home screen better and you'd like to help with hosting and time, you can chip in.
+                </p>
+                <p class="text-sm leading-relaxed text-neutral-300">
+                    Completely optional: Watchly works exactly the same either way.
+                </p>
+
+                <div class="flex flex-col gap-2 sm:flex-row-reverse">
+                    <a href="https://buymemomo.com/timilsinabimal" target="_blank" rel="noopener"
+                        class="btn btn-primary btn-lg flex-1">
+                        <span>Chip in</span>
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </a>
+                    <button type="button" id="donationLaterBtn" class="btn btn-secondary btn-lg flex-1">Maybe later</button>
+                </div>
+
+                <p class="text-center text-xs text-neutral-400">
+                    Payments go through Buy me MoMo. A momo is a Nepali dumpling.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification Container -->
+<div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-3 max-w-md"></div>
+
+<!-- Confirmation Modal -->
+<div id="confirmModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-md transform rounded-2xl border border-white/10 bg-surface-raised shadow-2xl shadow-black/50 transition-all scale-95 opacity-0"
+        id="confirmModalContent">
+        <div class="space-y-5 p-6">
+            <div class="flex items-start gap-4">
+                <div
+                    class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-red-500/25 bg-red-500/10">
+                    <svg class="h-5 w-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <h3 class="mb-1 text-lg font-semibold text-white" id="confirmModalTitle">Confirm Action</h3>
+                    <p class="text-sm leading-relaxed text-neutral-300" id="confirmModalMessage">Are you sure?</p>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button id="confirmModalCancel" class="btn btn-secondary flex-1">
+                    Cancel
+                </button>
+                <button id="confirmModalConfirm" class="btn flex-1 bg-red-600 text-white hover:bg-red-500">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
